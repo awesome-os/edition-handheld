@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "edition": "handheld",
+  "defaultDevice": "steamdeck",
+  "defaultTdpMode": "balanced",
+  "upstreamAdaptation": {
+    "base": "CachyOS-Handheld",
+    "sessionManager": "gamescope-session",
+    "compatibilityLayer": "proton-cachyos",
+    "compositor": "osmium",
+    "studioRuntime": "osmium-studio"
+  },
+  "capabilities": [
+    "io.github.awesome-os.cap-scheduler",
+    "io.github.awesome-os.cap-hw-detect",
+    "io.github.awesome-os.cap-updater",
+    "io.github.awesome-os.edition-handheld"
+  ],
+  "devices": {
+    "steamdeck": {
+      "id": "steamdeck",
+      "name": "Valve Steam Deck (OLED / LCD)",
+      "formFactor": "handheld",
+      "vendor": "Valve",
+      "gpuFamily": "amd-rdna2",
+      "display": {
+        "width": 1280,
+        "height": 800,
+        "refreshHz": 90,
+        "supportedRefreshHz": [40, 45, 60, 90],
+        "hdr": true,
+        "vrr": false,
+        "peakNits": 1000
+      },
+      "tdp": {
+        "minWatts": 3,
+        "defaultWatts": 12,
+        "maxWatts": 15,
+        "boostWatts": 15
+      },
+      "scheduler": "scx_lavd",
+      "session": "gamescope-session-osmium",
+      "protonRuntime": "proton-cachyos",
+      "studio3dEnabled": false,
+      "osCaps": [
+        "OUTPUTS",
+        "OUTPUT_HDR",
+        "GPU_SURFACE_EXPORT",
+        "GLOBAL_SHORTCUTS"
+      ]
+    },
+    "ally": {
+      "id": "ally",
+      "name": "ASUS ROG Ally / Ally X",
+      "formFactor": "handheld",
+      "vendor": "ASUS",
+      "gpuFamily": "amd-rdna3",
+      "display": {
+        "width": 1920,
+        "height": 1080,
+        "refreshHz": 120,
+        "supportedRefreshHz": [48, 60, 120],
+        "hdr": true,
+        "vrr": true,
+        "peakNits": 500
+      },
+      "tdp": {
+        "minWatts": 7,
+        "defaultWatts": 15,
+        "maxWatts": 25,
+        "boostWatts": 30
+      },
+      "scheduler": "scx_lavd",
+      "session": "gamescope-session-osmium",
+      "protonRuntime": "proton-cachyos",
+      "studio3dEnabled": false,
+      "osCaps": [
+        "OUTPUTS",
+        "OUTPUT_HDR",
+        "GPU_SURFACE_EXPORT",
+        "GLOBAL_SHORTCUTS"
+      ]
+    },
+    "legion-go": {
+      "id": "legion-go",
+      "name": "Lenovo Legion Go",
+      "formFactor": "handheld",
+      "vendor": "Lenovo",
+      "gpuFamily": "amd-rdna3",
+      "display": {
+        "width": 2560,
+        "height": 1600,
+        "refreshHz": 144,
+        "supportedRefreshHz": [60, 120, 144],
+        "hdr": true,
+        "vrr": false,
+        "peakNits": 500
+      },
+      "tdp": {
+        "minWatts": 8,
+        "defaultWatts": 18,
+        "maxWatts": 25,
+        "boostWatts": 30
+      },
+      "scheduler": "scx_lavd",
+      "session": "gamescope-session-osmium",
+      "protonRuntime": "proton-cachyos",
+      "studio3dEnabled": false,
+      "osCaps": [
+        "OUTPUTS",
+        "OUTPUT_HDR",
+        "GPU_SURFACE_EXPORT",
+        "GLOBAL_SHORTCUTS"
+      ]
+    },
+    "studio-3d": {
+      "id": "studio-3d",
+      "name": "Awesome-OS 3D Studio GPU Workstation",
+      "formFactor": "workstation-3d",
+      "vendor": "Awesome-OS",
+      "gpuFamily": "vulkan-hdr-discrete",
+      "display": {
+        "width": 3840,
+        "height": 2160,
+        "refreshHz": 240,
+        "supportedRefreshHz": [60, 120, 144, 240],
+        "hdr": true,
+        "vrr": true,
+        "peakNits": 1000
+      },
+      "tdp": {
+        "minWatts": 35,
+        "defaultWatts": 85,
+        "maxWatts": 125,
+        "boostWatts": 150
+      },
+      "scheduler": "scx_lavd",
+      "session": "osmium-studio-session",
+      "protonRuntime": "proton-cachyos",
+      "studio3dEnabled": true,
+      "osCaps": [
+        "OUTPUTS",
+        "OUTPUT_HDR",
+        "GPU_SURFACE_EXPORT",
+        "GLOBAL_SHORTCUTS"
+      ]
+    }
+  },
+  "tdpPolicies": {
+    "battery": {
+      "mode": "battery",
+      "description": "Battery-saver handheld envelope prioritizing silence and endurance.",
+      "watts": 8,
+      "fastBoostWatts": 10,
+      "gpuClockMhz": 1000,
+      "cpuBoost": false,
+      "epp": "power",
+      "scheduler": "scx_lavd",
+      "schedulerFlags": ["--powersave"],
+      "framePacingCapHz": 60
+    },
+    "balanced": {
+      "mode": "balanced",
+      "description": "Balanced CachyOS-Handheld envelope for smooth 60-120Hz frame pacing.",
+      "watts": 15,
+      "fastBoostWatts": 18,
+      "gpuClockMhz": 1600,
+      "cpuBoost": true,
+      "epp": "balance_performance",
+      "scheduler": "scx_lavd",
+      "schedulerFlags": ["--autopilot"],
+      "framePacingCapHz": 120
+    },
+    "performance": {
+      "mode": "performance",
+      "description": "High-wattage gaming envelope for 120/240Hz HDR titles and Proton-CachyOS.",
+      "watts": 25,
+      "fastBoostWatts": 30,
+      "gpuClockMhz": 2200,
+      "cpuBoost": true,
+      "epp": "performance",
+      "scheduler": "scx_lavd",
+      "schedulerFlags": ["--performance"],
+      "framePacingCapHz": 240
+    },
+    "studio-boost": {
+      "mode": "studio-boost",
+      "description": "Unthrottled GPU-accelerated 3D Studio envelope for osmium-studio viewports and 240Hz HDR.",
+      "watts": 125,
+      "fastBoostWatts": 150,
+      "gpuClockMhz": 2600,
+      "cpuBoost": true,
+      "epp": "performance",
+      "scheduler": "scx_lavd",
+      "schedulerFlags": ["--performance", "--no-core-compaction"],
+      "framePacingCapHz": 240
+    }
+  },
+  "studioBridge": {
+    "runtime": "osmium-studio",
+    "compositor": "osmium",
+    "surfaceExportProtocol": "dmabuf-explicit-sync-v1",
+    "hdrColorSpace": "BT2020_PQ",
+    "sdrColorSpace": "SRGB",
+    "preferredFramePacingHz": [120, 240],
+    "protonLayer": "proton-cachyos",
+    "globalShortcuts": {
+      "quickAccessOverlay": "Meta+G",
+      "tdpCycle": "Meta+Shift+T",
+      "hdrToggle": "Meta+Shift+H",
+      "studioViewportCapture": "Meta+Shift+3"
+    }
+  }
+}

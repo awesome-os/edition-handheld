@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/edition-handheld (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t72745296.4add5014.efedce61.0
+abi=72745296
+signature=4add5014
+impl=efedce61
+version=0.0.0-t72745296.4add5014.efedce61.0
+release=https://github.com/awesome-os/edition-handheld/releases/download/v0.0.0-t72745296.4add5014.efedce61.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=858c5989ca6400154bf36f8aaf32d35d52c78ba277c49b4b3731f44626838695
+linux_x86_64=858c5989ca6400154bf36f8aaf32d35d52c78ba277c49b4b3731f44626838695
+linux_aarch64=858c5989ca6400154bf36f8aaf32d35d52c78ba277c49b4b3731f44626838695
+darwin_arm64=858c5989ca6400154bf36f8aaf32d35d52c78ba277c49b4b3731f44626838695

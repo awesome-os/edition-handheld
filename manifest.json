@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.edition-handheld",
+  "name": "Awesome-OS Handheld Edition Capability",
+  "version": "0.0.0-t72745296.4add5014.efedce61.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Handheld, Gaming & 3D Studio GPU-accelerated edition profiles adapting CachyOS-Handheld, gamescope-session, and proton-cachyos for Compositor Osmium HDR, 120/240Hz frame pacing, and osmium-studio 3D.",
+  "kinds": [
+    "service"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "OUTPUTS",
+    "OUTPUT_HDR",
+    "GPU_SURFACE_EXPORT",
+    "GLOBAL_SHORTCUTS"
+  ],
+  "provides": [
+    "edition.profile",
+    "edition.sessionConfig",
+    "edition.tdpPolicy",
+    "edition.studioBridge"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "72745296",
+    "signature": "4add5014",
+    "impl": "efedce61"
+  }
+}
